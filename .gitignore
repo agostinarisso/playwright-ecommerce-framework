@@ -1,0 +1,8 @@
+node_modules/
+.env
+reports/*
+!reports/.gitkeep
+playwright/.auth/
+.playwright-mcp/
+.DS_Store
+*.pdf
