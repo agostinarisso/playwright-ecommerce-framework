@@ -1,0 +1,35 @@
+import { defineConfig, devices } from '@playwright/test';
+import { env } from './config/env.js';
+
+export default defineConfig({
+  testDir: './tests',
+  outputDir: './reports/artifacts',
+  fullyParallel: true,
+  forbidOnly: env.isCI,
+  // No local retries, so flakiness stays visible while developing.
+  retries: env.isCI ? 2 : 0,
+  // The application under test is a shared public site: keep the load low.
+  workers: 2,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: 'reports/html', open: 'never' }],
+    ['junit', { outputFile: 'reports/junit/results.xml' }],
+  ],
+  use: {
+    baseURL: env.baseUrl,
+    testIdAttribute: 'data-qa',
+    actionTimeout: 15_000,
+    navigationTimeout: 30_000,
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+  },
+  projects: [
+    { name: 'preflight', testMatch: /.*\.setup\.ts/ },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, dependencies: ['preflight'] },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, dependencies: ['preflight'] },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, dependencies: ['preflight'] },
+  ],
+});
