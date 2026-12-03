@@ -19,6 +19,8 @@ export default tseslint.config(
       ...playwright.configs['flat/recommended'].rules,
       'playwright/no-wait-for-timeout': 'error',
       'playwright/no-focused-test': 'error',
+      // Off: it mistakes page object methods such as `contactPage.fill()` for `page.fill()`.
+      'playwright/prefer-locator': 'off',
       'playwright/missing-playwright-await': 'error',
     },
   },

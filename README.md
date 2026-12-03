@@ -40,6 +40,28 @@ Configuration is read from environment variables; see `.env.example`.
 - **Synchronization:** auto-waiting and web-first assertions; no fixed timeouts.
 - **Isolation:** every test gets a unique synthetic user.
 
+## Test cases
+
+| ID        | Scenario                                               | Spec                                              |
+| --------- | ------------------------------------------------------ | ------------------------------------------------- |
+| TC01      | Register, log out, log in, delete the account          | `tests/auth/tc01-account-lifecycle.spec.ts`       |
+| TC02      | Rejected authentication (data-driven)                  | `tests/auth/tc02-rejected-authentication.spec.ts` |
+| TC03      | Product search (data-driven), add and remove from cart | `tests/cart/tc03-search-and-cart.spec.ts`         |
+| TC04      | Checkout, order placement and invoice                  | `tests/checkout/tc04-checkout-and-order.spec.ts`  |
+| TC05      | Contact us form validation                             | `tests/contact/tc05-contact-us.spec.ts`           |
+| TC06-TC08 | Network mocking, accessibility, visual regression      | Planned                                           |
+
+One test case can run several executions (data variants and browsers). Tags: `@smoke`, `@auth`,
+`@cart`, `@checkout`, `@contact`, `@negative`, `@known-defect`.
+
+```bash
+npx playwright test --grep @smoke
+npx playwright test --grep TC04 --project=chromium
+```
+
+Executions tagged `@known-defect` assert the correct behaviour of an open defect and are marked with
+`test.fail()` after their preconditions; see [Defects found](docs/DEFECTS.md).
+
 ## Documentation
 
 - [Exploration notes](docs/EXPLORATION.md)

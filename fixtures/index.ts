@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 import { AccountStatusPage } from '../pages/account-status-page.js';
 import { CartPage } from '../pages/cart-page.js';
 import { CheckoutPage } from '../pages/checkout-page.js';
@@ -31,6 +31,8 @@ interface Fixtures {
   newUser: User;
   /** An account already created through the API, deleted afterwards. */
   registeredUser: User;
+  /** A registered account with an open session in the current page. */
+  loggedInUser: User;
 }
 
 export const test = base.extend<Fixtures>({
@@ -63,6 +65,13 @@ export const test = base.extend<Fixtures>({
   registeredUser: async ({ accountApi, newUser }, use) => {
     await accountApi.createAccount(newUser);
     await use(newUser);
+  },
+
+  loggedInUser: async ({ registeredUser, loginPage, header }, use) => {
+    await loginPage.goto();
+    await loginPage.login(registeredUser.email, registeredUser.password);
+    await expect(header.loggedInAs).toContainText(registeredUser.name);
+    await use(registeredUser);
   },
 });
 

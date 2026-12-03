@@ -1,0 +1,11 @@
+{
+  "withMatches": [
+    { "scenario": "partial product name", "term": "tshirt", "expectedProduct": "Men Tshirt" },
+    { "scenario": "different letter case", "term": "TSHIRT", "expectedProduct": "Men Tshirt" },
+    { "scenario": "full product name", "term": "Blue Top", "expectedProduct": "Blue Top" }
+  ],
+  "withoutMatches": [
+    { "scenario": "an unknown term", "term": "zzzznotfound" },
+    { "scenario": "markup and special characters", "term": "<script>'%&" }
+  ]
+}
