@@ -1,0 +1,411 @@
+<testsuites id="" name="" tests="112" failures="0" skipped="0" errors="0" time="290.6977329101563">
+<testsuite name="aut-availability.setup.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="preflight" tests="1" failures="0" skipped="0" time="1.169" errors="0">
+<testcase name="application under test is reachable" classname="aut-availability.setup.ts" time="1.169">
+</testcase>
+</testsuite>
+<testsuite name="a11y/tc07-accessibility.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="4" failures="0" skipped="0" time="12.407" errors="0">
+<testcase name="TC07 accessibility (WCAG 2.1 A/AA) › home page" classname="a11y/tc07-accessibility.spec.ts" time="3.2">
+</testcase>
+<testcase name="TC07 accessibility (WCAG 2.1 A/AA) › login page" classname="a11y/tc07-accessibility.spec.ts" time="1.429">
+</testcase>
+<testcase name="TC07 accessibility (WCAG 2.1 A/AA) › products page" classname="a11y/tc07-accessibility.spec.ts" time="2.47">
+</testcase>
+<testcase name="TC07 accessibility (WCAG 2.1 A/AA) › checkout page" classname="a11y/tc07-accessibility.spec.ts" time="5.308">
+</testcase>
+</testsuite>
+<testsuite name="auth/tc01-account-lifecycle.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.95" errors="0">
+<testcase name="TC01 a visitor registers, logs out, logs in again and deletes the account" classname="auth/tc01-account-lifecycle.spec.ts" time="4.95">
+</testcase>
+</testsuite>
+<testsuite name="auth/tc02-rejected-authentication.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="5" failures="0" skipped="0" time="5.058" errors="0">
+<testcase name="TC02 authentication is rejected › login with wrong password for an existing account" classname="auth/tc02-rejected-authentication.spec.ts" time="1.329">
+</testcase>
+<testcase name="TC02 authentication is rejected › login with email that was never registered" classname="auth/tc02-rejected-authentication.spec.ts" time="1.147">
+</testcase>
+<testcase name="TC02 authentication is rejected › signup with an email that is already registered" classname="auth/tc02-rejected-authentication.spec.ts" time="1.012">
+</testcase>
+<testcase name="TC02 authentication is rejected › login without email" classname="auth/tc02-rejected-authentication.spec.ts" time="0.717">
+</testcase>
+<testcase name="TC02 authentication is rejected › login without password" classname="auth/tc02-rejected-authentication.spec.ts" time="0.853">
+</testcase>
+</testsuite>
+<testsuite name="cart/tc03-search-and-cart.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="6" failures="0" skipped="0" time="11.901" errors="0">
+<testcase name="TC03 product search and cart › search by partial product name" classname="cart/tc03-search-and-cart.spec.ts" time="1.167">
+</testcase>
+<testcase name="TC03 product search and cart › search by different letter case" classname="cart/tc03-search-and-cart.spec.ts" time="1.37">
+</testcase>
+<testcase name="TC03 product search and cart › search by full product name" classname="cart/tc03-search-and-cart.spec.ts" time="1.255">
+</testcase>
+<testcase name="TC03 product search and cart › search by an unknown term returns no products" classname="cart/tc03-search-and-cart.spec.ts" time="1.201">
+</testcase>
+<testcase name="TC03 product search and cart › search by markup and special characters returns no products" classname="cart/tc03-search-and-cart.spec.ts" time="1.104">
+</testcase>
+<testcase name="TC03 product search and cart › add products from search results, then remove them" classname="cart/tc03-search-and-cart.spec.ts" time="5.804">
+</testcase>
+</testsuite>
+<testsuite name="checkout/tc04-checkout-and-order.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="3" failures="0" skipped="0" time="25.735" errors="0">
+<testcase name="TC04 checkout and order placement › a guest builds a cart, logs in, places an order and downloads the invoice" classname="checkout/tc04-checkout-and-order.spec.ts" time="8.066">
+</testcase>
+<testcase name="TC04 checkout and order placement › payment with invalid card data is rejected" classname="checkout/tc04-checkout-and-order.spec.ts" time="5.115">
+<properties>
+<property name="fail" value="BUG-01: the order is accepted with invalid card data">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/91319d64fd73e1171adb7a28e3c08a3db0e0f70d.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC04 checkout and order placement › checkout is not offered for an empty cart" classname="checkout/tc04-checkout-and-order.spec.ts" time="12.554">
+<properties>
+<property name="fail" value="BUG-02: &quot;Place Order&quot; is offered with an empty cart">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/fc7b3683a1bce0763ec201c3189a4c84d33a2a43.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="contact/tc05-contact-us.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="8" failures="0" skipped="0" time="15.499" errors="0">
+<testcase name="TC05 contact us form › submit a message with an attachment" classname="contact/tc05-contact-us.spec.ts" time="0.615">
+</testcase>
+<testcase name="TC05 contact us form › cancelling the confirmation keeps the message unsent" classname="contact/tc05-contact-us.spec.ts" time="0.79">
+</testcase>
+<testcase name="TC05 contact us form › email empty is rejected" classname="contact/tc05-contact-us.spec.ts" time="0.745">
+</testcase>
+<testcase name="TC05 contact us form › email without at sign is rejected" classname="contact/tc05-contact-us.spec.ts" time="0.619">
+</testcase>
+<testcase name="TC05 contact us form › email without domain is rejected" classname="contact/tc05-contact-us.spec.ts" time="0.589">
+</testcase>
+<testcase name="TC05 contact us form › email with spaces is rejected" classname="contact/tc05-contact-us.spec.ts" time="0.596">
+</testcase>
+<testcase name="TC05 contact us form › an accepted message is sent to the server" classname="contact/tc05-contact-us.spec.ts" time="10.817">
+<properties>
+<property name="fail" value="BUG-03: success is shown without sending the message">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/24941345dcd9648b3e8fa0952a8eedefcd8b792b.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC05 contact us form › a message with only an email is rejected" classname="contact/tc05-contact-us.spec.ts" time="0.728">
+<properties>
+<property name="fail" value="BUG-04: name, subject and message are not required">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/52aaf3efc638ae379588eef91faa5aa8f4e0740f.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="network/tc06-cart-network-failures.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="7" failures="0" skipped="0" time="31.64" errors="0">
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the server answers 500" classname="network/tc06-cart-network-failures.spec.ts" time="5.584">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the server answers 503" classname="network/tc06-cart-network-failures.spec.ts" time="5.434">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the connection drops" classname="network/tc06-cart-network-failures.spec.ts" time="5.828">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › the confirmation waits for a slow server" classname="network/tc06-cart-network-failures.spec.ts" time="2.175">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › a stubbed success shows the confirmation without touching the server cart" classname="network/tc06-cart-network-failures.spec.ts" time="2.274">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › a product stays in the cart when its removal fails" classname="network/tc06-cart-network-failures.spec.ts" time="3.328">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › the user is told that adding a product failed" classname="network/tc06-cart-network-failures.spec.ts" time="7.017">
+<properties>
+<property name="fail" value="BUG-05: a failed cart request gives the user no feedback">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/abcdff7af139a461df792d7bb2957f41904de432.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="visual/tc08-visual-regression.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="chromium" tests="5" failures="0" skipped="0" time="3.842" errors="0">
+<testcase name="TC08 visual regression › header navigation" classname="visual/tc08-visual-regression.spec.ts" time="1.032">
+</testcase>
+<testcase name="TC08 visual regression › login and signup forms" classname="visual/tc08-visual-regression.spec.ts" time="0.771">
+</testcase>
+<testcase name="TC08 visual regression › contact us form" classname="visual/tc08-visual-regression.spec.ts" time="0.719">
+</testcase>
+<testcase name="TC08 visual regression › empty cart" classname="visual/tc08-visual-regression.spec.ts" time="0.59">
+</testcase>
+<testcase name="TC08 visual regression › product information" classname="visual/tc08-visual-regression.spec.ts" time="0.73">
+</testcase>
+</testsuite>
+<testsuite name="aut-availability.setup.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="preflight" tests="1" failures="0" skipped="0" time="1.12" errors="0">
+<testcase name="application under test is reachable" classname="aut-availability.setup.ts" time="1.12">
+</testcase>
+</testsuite>
+<testsuite name="auth/tc01-account-lifecycle.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="1" failures="0" skipped="0" time="10.553" errors="0">
+<testcase name="TC01 a visitor registers, logs out, logs in again and deletes the account" classname="auth/tc01-account-lifecycle.spec.ts" time="10.553">
+</testcase>
+</testsuite>
+<testsuite name="auth/tc02-rejected-authentication.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="5" failures="0" skipped="0" time="11.506" errors="0">
+<testcase name="TC02 authentication is rejected › login with wrong password for an existing account" classname="auth/tc02-rejected-authentication.spec.ts" time="3.152">
+</testcase>
+<testcase name="TC02 authentication is rejected › login with email that was never registered" classname="auth/tc02-rejected-authentication.spec.ts" time="2.981">
+</testcase>
+<testcase name="TC02 authentication is rejected › signup with an email that is already registered" classname="auth/tc02-rejected-authentication.spec.ts" time="2.703">
+</testcase>
+<testcase name="TC02 authentication is rejected › login without email" classname="auth/tc02-rejected-authentication.spec.ts" time="1.185">
+</testcase>
+<testcase name="TC02 authentication is rejected › login without password" classname="auth/tc02-rejected-authentication.spec.ts" time="1.485">
+</testcase>
+</testsuite>
+<testsuite name="cart/tc03-search-and-cart.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="6" failures="0" skipped="0" time="19.975" errors="0">
+<testcase name="TC03 product search and cart › search by partial product name" classname="cart/tc03-search-and-cart.spec.ts" time="2.678">
+</testcase>
+<testcase name="TC03 product search and cart › search by different letter case" classname="cart/tc03-search-and-cart.spec.ts" time="2.492">
+</testcase>
+<testcase name="TC03 product search and cart › search by full product name" classname="cart/tc03-search-and-cart.spec.ts" time="1.738">
+</testcase>
+<testcase name="TC03 product search and cart › search by an unknown term returns no products" classname="cart/tc03-search-and-cart.spec.ts" time="1.841">
+</testcase>
+<testcase name="TC03 product search and cart › search by markup and special characters returns no products" classname="cart/tc03-search-and-cart.spec.ts" time="2.799">
+</testcase>
+<testcase name="TC03 product search and cart › add products from search results, then remove them" classname="cart/tc03-search-and-cart.spec.ts" time="8.427">
+</testcase>
+</testsuite>
+<testsuite name="checkout/tc04-checkout-and-order.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="3" failures="0" skipped="0" time="34.6" errors="0">
+<testcase name="TC04 checkout and order placement › a guest builds a cart, logs in, places an order and downloads the invoice" classname="checkout/tc04-checkout-and-order.spec.ts" time="12.753">
+</testcase>
+<testcase name="TC04 checkout and order placement › payment with invalid card data is rejected" classname="checkout/tc04-checkout-and-order.spec.ts" time="7.679">
+<properties>
+<property name="fail" value="BUG-01: the order is accepted with invalid card data">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/a214443fe8574df00513029aa68ccae10383728c.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC04 checkout and order placement › checkout is not offered for an empty cart" classname="checkout/tc04-checkout-and-order.spec.ts" time="14.168">
+<properties>
+<property name="fail" value="BUG-02: &quot;Place Order&quot; is offered with an empty cart">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/18692549c5cbe4aa82bee25fd45256c70cc2f05e.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="contact/tc05-contact-us.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="8" failures="0" skipped="0" time="19.502" errors="0">
+<testcase name="TC05 contact us form › submit a message with an attachment" classname="contact/tc05-contact-us.spec.ts" time="2.109">
+</testcase>
+<testcase name="TC05 contact us form › cancelling the confirmation keeps the message unsent" classname="contact/tc05-contact-us.spec.ts" time="0.921">
+</testcase>
+<testcase name="TC05 contact us form › email empty is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.107">
+</testcase>
+<testcase name="TC05 contact us form › email without at sign is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.084">
+</testcase>
+<testcase name="TC05 contact us form › email without domain is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.09">
+</testcase>
+<testcase name="TC05 contact us form › email with spaces is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.075">
+</testcase>
+<testcase name="TC05 contact us form › an accepted message is sent to the server" classname="contact/tc05-contact-us.spec.ts" time="11.043">
+<properties>
+<property name="fail" value="BUG-03: success is shown without sending the message">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/ad49e9e183d801c8557e5d8c2639768995a80758.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC05 contact us form › a message with only an email is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.073">
+<properties>
+<property name="fail" value="BUG-04: name, subject and message are not required">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/a8b8f385a47199bec3b37e4696a20a80cc53f08b.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="network/tc06-cart-network-failures.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="7" failures="0" skipped="0" time="35.504" errors="0">
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the server answers 500" classname="network/tc06-cart-network-failures.spec.ts" time="6.019">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the server answers 503" classname="network/tc06-cart-network-failures.spec.ts" time="5.647">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the connection drops" classname="network/tc06-cart-network-failures.spec.ts" time="6.082">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › the confirmation waits for a slow server" classname="network/tc06-cart-network-failures.spec.ts" time="3.074">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › a stubbed success shows the confirmation without touching the server cart" classname="network/tc06-cart-network-failures.spec.ts" time="3.319">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › a product stays in the cart when its removal fails" classname="network/tc06-cart-network-failures.spec.ts" time="3.66">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › the user is told that adding a product failed" classname="network/tc06-cart-network-failures.spec.ts" time="7.703">
+<properties>
+<property name="fail" value="BUG-05: a failed cart request gives the user no feedback">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/c38f3343a3659e62f35e4ce99d6cac8cb29c22a0.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="visual/tc08-visual-regression.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="firefox" tests="5" failures="0" skipped="0" time="6.354" errors="0">
+<testcase name="TC08 visual regression › header navigation" classname="visual/tc08-visual-regression.spec.ts" time="1.429">
+</testcase>
+<testcase name="TC08 visual regression › login and signup forms" classname="visual/tc08-visual-regression.spec.ts" time="1.346">
+</testcase>
+<testcase name="TC08 visual regression › contact us form" classname="visual/tc08-visual-regression.spec.ts" time="1.505">
+</testcase>
+<testcase name="TC08 visual regression › empty cart" classname="visual/tc08-visual-regression.spec.ts" time="1.062">
+</testcase>
+<testcase name="TC08 visual regression › product information" classname="visual/tc08-visual-regression.spec.ts" time="1.012">
+</testcase>
+</testsuite>
+<testsuite name="aut-availability.setup.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="preflight" tests="1" failures="0" skipped="0" time="0.96" errors="0">
+<testcase name="application under test is reachable" classname="aut-availability.setup.ts" time="0.96">
+</testcase>
+</testsuite>
+<testsuite name="auth/tc01-account-lifecycle.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="1" failures="0" skipped="0" time="8.031" errors="0">
+<testcase name="TC01 a visitor registers, logs out, logs in again and deletes the account" classname="auth/tc01-account-lifecycle.spec.ts" time="8.031">
+</testcase>
+</testsuite>
+<testsuite name="auth/tc02-rejected-authentication.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="5" failures="0" skipped="0" time="12.659" errors="0">
+<testcase name="TC02 authentication is rejected › login with wrong password for an existing account" classname="auth/tc02-rejected-authentication.spec.ts" time="6.791">
+</testcase>
+<testcase name="TC02 authentication is rejected › login with email that was never registered" classname="auth/tc02-rejected-authentication.spec.ts" time="1.893">
+</testcase>
+<testcase name="TC02 authentication is rejected › signup with an email that is already registered" classname="auth/tc02-rejected-authentication.spec.ts" time="1.552">
+</testcase>
+<testcase name="TC02 authentication is rejected › login without email" classname="auth/tc02-rejected-authentication.spec.ts" time="1.113">
+</testcase>
+<testcase name="TC02 authentication is rejected › login without password" classname="auth/tc02-rejected-authentication.spec.ts" time="1.31">
+</testcase>
+</testsuite>
+<testsuite name="cart/tc03-search-and-cart.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="6" failures="0" skipped="0" time="21.554" errors="0">
+<testcase name="TC03 product search and cart › search by partial product name" classname="cart/tc03-search-and-cart.spec.ts" time="3.258">
+</testcase>
+<testcase name="TC03 product search and cart › search by different letter case" classname="cart/tc03-search-and-cart.spec.ts" time="3.263">
+</testcase>
+<testcase name="TC03 product search and cart › search by full product name" classname="cart/tc03-search-and-cart.spec.ts" time="2.683">
+</testcase>
+<testcase name="TC03 product search and cart › search by an unknown term returns no products" classname="cart/tc03-search-and-cart.spec.ts" time="1.995">
+</testcase>
+<testcase name="TC03 product search and cart › search by markup and special characters returns no products" classname="cart/tc03-search-and-cart.spec.ts" time="1.889">
+</testcase>
+<testcase name="TC03 product search and cart › add products from search results, then remove them" classname="cart/tc03-search-and-cart.spec.ts" time="8.466">
+</testcase>
+</testsuite>
+<testsuite name="checkout/tc04-checkout-and-order.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="3" failures="0" skipped="0" time="32.383" errors="0">
+<testcase name="TC04 checkout and order placement › a guest builds a cart, logs in, places an order and downloads the invoice" classname="checkout/tc04-checkout-and-order.spec.ts" time="12.36">
+</testcase>
+<testcase name="TC04 checkout and order placement › payment with invalid card data is rejected" classname="checkout/tc04-checkout-and-order.spec.ts" time="6.765">
+<properties>
+<property name="fail" value="BUG-01: the order is accepted with invalid card data">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/9879206669cdf33d778bea9cb8ab430ade67bc59.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC04 checkout and order placement › checkout is not offered for an empty cart" classname="checkout/tc04-checkout-and-order.spec.ts" time="13.258">
+<properties>
+<property name="fail" value="BUG-02: &quot;Place Order&quot; is offered with an empty cart">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/c59bb9259b4a99752c3cd0875a976b03447a1061.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="contact/tc05-contact-us.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="8" failures="0" skipped="0" time="18.558" errors="0">
+<testcase name="TC05 contact us form › submit a message with an attachment" classname="contact/tc05-contact-us.spec.ts" time="1.202">
+</testcase>
+<testcase name="TC05 contact us form › cancelling the confirmation keeps the message unsent" classname="contact/tc05-contact-us.spec.ts" time="0.994">
+</testcase>
+<testcase name="TC05 contact us form › email empty is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.088">
+</testcase>
+<testcase name="TC05 contact us form › email without at sign is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.06">
+</testcase>
+<testcase name="TC05 contact us form › email without domain is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.082">
+</testcase>
+<testcase name="TC05 contact us form › email with spaces is rejected" classname="contact/tc05-contact-us.spec.ts" time="1.078">
+</testcase>
+<testcase name="TC05 contact us form › an accepted message is sent to the server" classname="contact/tc05-contact-us.spec.ts" time="11.114">
+<properties>
+<property name="fail" value="BUG-03: success is shown without sending the message">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/1f8a8b12064cbd7e8aa1a40545acb213b1cd894d.md]]
+]]>
+</system-out>
+</testcase>
+<testcase name="TC05 contact us form › a message with only an email is rejected" classname="contact/tc05-contact-us.spec.ts" time="0.94">
+<properties>
+<property name="fail" value="BUG-04: name, subject and message are not required">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/c939bae491d203015b6ab799857038a53da20764.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="network/tc06-cart-network-failures.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="7" failures="0" skipped="0" time="33.896" errors="0">
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the server answers 500" classname="network/tc06-cart-network-failures.spec.ts" time="5.964">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the server answers 503" classname="network/tc06-cart-network-failures.spec.ts" time="5.923">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › adding a product is not confirmed when the connection drops" classname="network/tc06-cart-network-failures.spec.ts" time="5.946">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › the confirmation waits for a slow server" classname="network/tc06-cart-network-failures.spec.ts" time="2.589">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › a stubbed success shows the confirmation without touching the server cart" classname="network/tc06-cart-network-failures.spec.ts" time="2.943">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › a product stays in the cart when its removal fails" classname="network/tc06-cart-network-failures.spec.ts" time="3.512">
+</testcase>
+<testcase name="TC06 cart behaviour under mocked network conditions › the user is told that adding a product failed" classname="network/tc06-cart-network-failures.spec.ts" time="7.019">
+<properties>
+<property name="fail" value="BUG-05: a failed cart request gives the user no feedback">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../blob/resources/5c6fc40df4be2bd8940085658294c5d0830463e4.md]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="visual/tc08-visual-regression.spec.ts" timestamp="2026-12-03T20:58:52.990Z" hostname="webkit" tests="5" failures="0" skipped="0" time="4.272" errors="0">
+<testcase name="TC08 visual regression › header navigation" classname="visual/tc08-visual-regression.spec.ts" time="0.745">
+</testcase>
+<testcase name="TC08 visual regression › login and signup forms" classname="visual/tc08-visual-regression.spec.ts" time="0.9">
+</testcase>
+<testcase name="TC08 visual regression › contact us form" classname="visual/tc08-visual-regression.spec.ts" time="0.84">
+</testcase>
+<testcase name="TC08 visual regression › empty cart" classname="visual/tc08-visual-regression.spec.ts" time="0.849">
+</testcase>
+<testcase name="TC08 visual regression › product information" classname="visual/tc08-visual-regression.spec.ts" time="0.938">
+</testcase>
+</testsuite>
+</testsuites>

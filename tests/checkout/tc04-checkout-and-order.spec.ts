@@ -1,6 +1,6 @@
 import { expect, test } from '../../fixtures/index.js';
 import payment from '../../testdata/payment.json' with { type: 'json' };
-import { appears } from '../../utils/appears.js';
+import { appears } from '../../utils/outcome.js';
 import { parsePrice } from '../../utils/price.js';
 
 const PRODUCTS = ['Blue Top', 'Men Tshirt'];

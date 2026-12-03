@@ -5,7 +5,13 @@
 End-to-end test framework in Playwright and TypeScript for
 [automationexercise.com](https://automationexercise.com/).
 
-> Work in progress. Progress is tracked in the repository issues.
+Eight test cases covering the critical customer journeys, run in Chromium, Firefox and WebKit, with
+network mocking, accessibility and visual regression testing, and a CI pipeline with a combined
+report.
+
+**Start here:** [architecture and decisions](docs/ARCHITECTURE.md) ·
+[execution report](docs/execution-report/README.md) · [defects found](docs/DEFECTS.md) ·
+[AI usage](docs/AI_USAGE.md)
 
 ## Getting started
 
@@ -91,6 +97,8 @@ the passwords of disposable synthetic accounts and nothing else sensitive.
 
 ## Documentation
 
+- [Architecture and decisions](docs/ARCHITECTURE.md)
+- [Execution report](docs/execution-report/README.md)
 - [Exploration notes](docs/EXPLORATION.md)
 - [Defects found](docs/DEFECTS.md)
 - [Accessibility baseline](docs/ACCESSIBILITY.md)
