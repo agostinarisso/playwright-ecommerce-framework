@@ -42,17 +42,19 @@ Configuration is read from environment variables; see `.env.example`.
 
 ## Test cases
 
-| ID        | Scenario                                               | Spec                                              |
-| --------- | ------------------------------------------------------ | ------------------------------------------------- |
-| TC01      | Register, log out, log in, delete the account          | `tests/auth/tc01-account-lifecycle.spec.ts`       |
-| TC02      | Rejected authentication (data-driven)                  | `tests/auth/tc02-rejected-authentication.spec.ts` |
-| TC03      | Product search (data-driven), add and remove from cart | `tests/cart/tc03-search-and-cart.spec.ts`         |
-| TC04      | Checkout, order placement and invoice                  | `tests/checkout/tc04-checkout-and-order.spec.ts`  |
-| TC05      | Contact us form validation                             | `tests/contact/tc05-contact-us.spec.ts`           |
-| TC06-TC08 | Network mocking, accessibility, visual regression      | Planned                                           |
+| ID   | Scenario                                               | Spec                                               |
+| ---- | ------------------------------------------------------ | -------------------------------------------------- |
+| TC01 | Register, log out, log in, delete the account          | `tests/auth/tc01-account-lifecycle.spec.ts`        |
+| TC02 | Rejected authentication (data-driven)                  | `tests/auth/tc02-rejected-authentication.spec.ts`  |
+| TC03 | Product search (data-driven), add and remove from cart | `tests/cart/tc03-search-and-cart.spec.ts`          |
+| TC04 | Checkout, order placement and invoice                  | `tests/checkout/tc04-checkout-and-order.spec.ts`   |
+| TC05 | Contact us form validation                             | `tests/contact/tc05-contact-us.spec.ts`            |
+| TC06 | Cart under mocked failures and a slow server           | `tests/network/tc06-cart-network-failures.spec.ts` |
+| TC07 | Accessibility, WCAG 2.1 A/AA (Chromium)                | `tests/a11y/tc07-accessibility.spec.ts`            |
+| TC08 | Visual regression (Linux)                              | `tests/visual/tc08-visual-regression.spec.ts`      |
 
 One test case can run several executions (data variants and browsers). Tags: `@smoke`, `@auth`,
-`@cart`, `@checkout`, `@contact`, `@negative`, `@known-defect`.
+`@cart`, `@checkout`, `@negative`, `@known-defect`, `@network`, `@a11y`, `@visual`.
 
 ```bash
 npx playwright test --grep @smoke
@@ -62,9 +64,21 @@ npx playwright test --grep TC04 --project=chromium
 Executions tagged `@known-defect` assert the correct behaviour of an open defect and are marked with
 `test.fail()` after their preconditions; see [Defects found](docs/DEFECTS.md).
 
+## Visual tests
+
+Baselines exist only for Linux, so TC08 is skipped on macOS and Windows. With Docker running:
+
+```bash
+npm run test:visual          # compare against the baselines
+npm run test:visual:update   # regenerate them; review every image before committing
+```
+
+The container is the official Playwright image matching the installed version, on `linux/amd64`.
+
 ## Documentation
 
 - [Exploration notes](docs/EXPLORATION.md)
 - [Defects found](docs/DEFECTS.md)
+- [Accessibility baseline](docs/ACCESSIBILITY.md)
 - [Debugging log](docs/DEBUGGING.md)
 - [AI usage log](docs/AI_USAGE.md)
