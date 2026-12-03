@@ -18,8 +18,8 @@ Snapshot of [CI run 47200623425](https://github.com/agostinarisso/playwright-eco
 | TC08      | 5        | 5       | 5      |
 | **Total** | **39**   | **35**  | **35** |
 
-0 of these executions are expected failures that document open [defects](../DEFECTS.md)
-(0 per browser). They count as passed because the defect is still present.
+15 of these executions are expected failures that document the open [defects](../DEFECTS.md) BUG-01 to
+BUG-05 (5 per browser). They count as passed because the defect is still present.
 TC07 runs in Chromium only.
 
 ## Files
