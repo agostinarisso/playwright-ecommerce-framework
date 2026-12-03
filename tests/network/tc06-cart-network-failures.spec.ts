@@ -1,5 +1,5 @@
 import { expect, test } from '../../fixtures/index.js';
-import { appears } from '../../utils/appears.js';
+import { appears } from '../../utils/outcome.js';
 import {
   ADD_TO_CART,
   DELETE_CART,
@@ -15,18 +15,13 @@ test.describe('TC06 cart behaviour under mocked network conditions', { tag: ['@n
     await productsPage.goto();
   });
 
-  const failures = [
-    { scenario: 'the server answers 500', arrange: answerWith, status: 500 },
-    { scenario: 'the server answers 503', arrange: answerWith, status: 503 },
-  ] as const;
-
-  for (const { scenario, arrange, status } of failures) {
-    test(`adding a product is not confirmed when ${scenario}`, async ({
+  for (const status of [500, 503]) {
+    test(`adding a product is not confirmed when the server answers ${status}`, async ({
       page,
       productsPage,
       cartPage,
     }) => {
-      await arrange(page, ADD_TO_CART, status);
+      await answerWith(page, ADD_TO_CART, status);
       const response = page.waitForResponse(ADD_TO_CART);
 
       await productsPage.addToCart(PRODUCT);

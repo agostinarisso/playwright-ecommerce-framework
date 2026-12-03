@@ -19,6 +19,17 @@ or generated output had to change.
 | 2026-12-03 | TC06-TC08                          | Claude generated mocking helpers, the axe helper, visual specs and the container script; it reviewed all 15 baseline images                                          | The 1% visual tolerance it first chose missed a changed button label; tightened to 20 pixels                                                                              |
 | 2026-12-03 | Verifying TC06-TC08 can fail       | Injected defects in temporary copies                                                                                                                                 | The first TC06 mutation was caught by a status assertion only, so it was repeated against the behaviour assertion. Mocked 500s were being reported as real outages; fixed |
 | 2026-12-03 | CI pipeline                        | Claude wrote the GitHub Actions workflow and rehearsed the report merge locally                                                                                      | Actions pinned by commit SHA, read-only token, browsers run one at a time to protect the shared site                                                                      |
+| 2026-12-03 | Final self-audit and documentation | Claude reviewed its own utilities and wrote the architecture document                                                                                                | Found and fixed the swallowed-error bug in `appears()`. Pull requests were merged by the repository owner                                                                 |
+
+## Where generated code was improved
+
+| Generated first                                     | Problem found                                                     | Improvement                                                                                                         |
+| --------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Synchronization by waiting for `load`               | Timed out once in 16 runs                                         | `DOMContentLoaded`, chosen after measuring                                                                          |
+| Click on the "Add to cart" link of the card         | A hover overlay covers it                                         | Hover, then click the overlay button, as a user does                                                                |
+| `appears()` treated every error as "did not appear" | An ambiguous locator or a closed page would pass a negative check | Only a timeout returns `false`; other errors are rethrown (found in the final self-audit, reproduced before fixing) |
+| Visual tolerance of 1%                              | A renamed button passed                                           | At most 20 different pixels                                                                                         |
+| Outage annotation for navigations only              | Missed a 503 on a background request, then flagged mocked errors  | Watches XHR and fetch, ignores mocked responses                                                                     |
 
 ## Review rules for generated code
 

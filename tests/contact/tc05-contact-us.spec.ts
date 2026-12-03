@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '../../fixtures/index.js';
 import contact from '../../testdata/contact.json' with { type: 'json' };
-import { appears } from '../../utils/appears.js';
+import { appears, happened } from '../../utils/outcome.js';
 
 const ATTACHMENT = fileURLToPath(new URL('../../testdata/files/attachment.txt', import.meta.url));
 
@@ -63,17 +63,11 @@ test.describe('TC05 contact us form', { tag: ['@contact'] }, () => {
     { tag: '@known-defect' },
     async ({ page, contactPage }) => {
       await contactPage.fill(contact.message);
-      const messageSent = page
-        .waitForRequest(
-          (request) => request.method() === 'POST' && /contact_us/.test(request.url()),
-          {
-            timeout: 10_000,
-          },
-        )
-        .then(
-          () => true,
-          () => false,
-        );
+      const postRequest = page.waitForRequest(
+        (request) => request.method() === 'POST' && /contact_us/.test(request.url()),
+        { timeout: 10_000 },
+      );
+      const messageSent = happened(postRequest);
 
       await contactPage.submit('accept');
       await expect(contactPage.successMessage).toBeVisible();
