@@ -54,7 +54,7 @@ Configuration is read from environment variables; see `.env.example`.
 | TC08 | Visual regression (Linux)                              | `tests/visual/tc08-visual-regression.spec.ts`      |
 
 One test case can run several executions (data variants and browsers). Tags: `@smoke`, `@auth`,
-`@cart`, `@checkout`, `@negative`, `@known-defect`, `@network`, `@a11y`, `@visual`.
+`@cart`, `@checkout`, `@contact`, `@negative`, `@known-defect`, `@network`, `@a11y`, `@visual`.
 
 ```bash
 npx playwright test --grep @smoke
