@@ -36,8 +36,14 @@ export class ProductsPage {
     });
   }
 
+  /**
+   * Hovers the card and clicks the button of the overlay, as a user does. The card renders a
+   * second "Add to cart" link underneath, which the overlay covers while the pointer is on it.
+   */
   async addToCart(name: string): Promise<void> {
-    // Each card renders the link twice (card and hover overlay); target the card one.
-    await clickWhenReady(this.productCard(name).locator('.productinfo .add-to-cart'));
+    const card = this.productCard(name);
+    await this.page.waitForLoadState('domcontentloaded');
+    await card.hover();
+    await card.locator('.product-overlay .add-to-cart').click();
   }
 }

@@ -1,0 +1,14 @@
+{
+  "message": {
+    "name": "Quinn Tester",
+    "email": "qa.auto.contact@example.com",
+    "subject": "Order question",
+    "message": "Automated test message. No reply needed."
+  },
+  "invalidEmails": [
+    { "scenario": "empty", "email": "" },
+    { "scenario": "without at sign", "email": "quinn.example.com" },
+    { "scenario": "without domain", "email": "quinn@" },
+    { "scenario": "with spaces", "email": "quinn tester@example.com" }
+  ]
+}

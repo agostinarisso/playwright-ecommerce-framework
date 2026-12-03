@@ -23,6 +23,10 @@ export class LoginPage {
     this.signupError = page.getByText('Email Address already exist!');
   }
 
+  requiredField(name: string): Locator {
+    return name === 'email' ? this.loginEmail : this.loginPassword;
+  }
+
   async goto(): Promise<void> {
     await this.page.goto('/login');
   }

@@ -46,5 +46,21 @@ npx playwright show-trace reports/artifacts/<test-folder>/trace.zip
 repetitions may have added to the load.
 
 **Decision.** Keep two workers, avoid large repetition runs against this site, rely on the two CI
-retries for short outages, and annotate tests with `aut-server-error` when a navigation returns
-HTTP 5xx. The annotation does not cover an error page served with a success status.
+retries for short outages, and annotate tests with `aut-server-error` when the application returns
+HTTP 5xx. It covers page navigations and background requests, but not an error page served with a success
+status.
+
+**Seen again while building TC01-TC05.** A search page and a `delete_cart` request answered HTTP 503.
+The second case also showed that the cart gives no feedback when a removal fails.
+
+## "Add to cart" covered by the hover overlay
+
+**Symptom.** In one Chromium run, two cart flows timed out on the "Add to cart" click. Eight later
+repetitions passed, and the traces of the failed run had been overwritten.
+
+**Probe.** With the pointer resting on a product card, `elementFromPoint` at the centre of the link
+we were clicking returned the hover overlay, in all three browsers. The click still succeeded in the
+probe, apparently thanks to Playwright's retries.
+
+**Change.** The page object now hovers the card and clicks the overlay button. This removes a
+fragile interaction. It is **not proven** to be the cause of the original timeout.

@@ -1,6 +1,8 @@
 # Defects found in the application under test
 
-Observed on 2026-12-03 in Chromium. Not yet reproduced in Firefox or WebKit.
+Observed on 2026-12-03. BUG-01 to BUG-04 are reproduced by automated checks in Chromium, Firefox and
+WebKit. Those checks assert the correct behaviour and are marked with `test.fail()`, so the pipeline
+stays green, the defect stays visible in the report, and Playwright flags the test once it is fixed.
 
 | ID     | Severity | Defect                                                          | Steps                                                                                               | Expected                                                  |
 | ------ | -------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -12,4 +14,5 @@ Observed on 2026-12-03 in Chromium. Not yet reproduced in Firefox or WebKit.
 ## Suspected from source code, to be confirmed by TC06
 
 - `static/js/cart.js` has no error callback for `/add_to_cart` and `/delete_cart`, so a failed request
-  would give the user no feedback.
+  would give the user no feedback. Seen once for real: `/delete_cart` answered HTTP 503 and the cart
+  showed no message.

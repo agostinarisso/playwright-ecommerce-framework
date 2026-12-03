@@ -1,0 +1,16 @@
+{
+  "valid": {
+    "nameOnCard": "Quinn Tester",
+    "number": "4111111111111111",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2035"
+  },
+  "invalid": {
+    "nameOnCard": "Quinn Tester",
+    "number": "abc",
+    "cvc": "zz",
+    "expiryMonth": "99",
+    "expiryYear": "1900"
+  }
+}
