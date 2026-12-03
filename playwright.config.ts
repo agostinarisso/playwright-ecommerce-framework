@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 import { env } from './config/env.js';
 
+// axe inspects the DOM, which is the same in every engine, so one browser avoids extra load.
+const CHROMIUM_ONLY = /a11y\//;
+
 export default defineConfig({
   testDir: './tests',
   outputDir: './reports/artifacts',
@@ -11,7 +14,11 @@ export default defineConfig({
   // The application under test is a shared public site: keep the load low.
   workers: 2,
   timeout: 60_000,
-  expect: { timeout: 10_000 },
+  expect: {
+    timeout: 10_000,
+    toHaveScreenshot: { animations: 'disabled', maxDiffPixels: 20 },
+  },
+  snapshotPathTemplate: '{testDir}/visual/__screenshots__/{projectName}-{platform}/{arg}{ext}',
   reporter: [
     ['list'],
     ['html', { outputFolder: 'reports/html', open: 'never' }],
@@ -29,7 +36,17 @@ export default defineConfig({
   projects: [
     { name: 'preflight', testMatch: /.*\.setup\.ts/ },
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, dependencies: ['preflight'] },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, dependencies: ['preflight'] },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, dependencies: ['preflight'] },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+      testIgnore: CHROMIUM_ONLY,
+      dependencies: ['preflight'],
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+      testIgnore: CHROMIUM_ONLY,
+      dependencies: ['preflight'],
+    },
   ],
 });

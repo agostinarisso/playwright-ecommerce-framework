@@ -1,5 +1,6 @@
 import type { BrowserContext, TestInfo } from '@playwright/test';
 import { env } from '../config/env.js';
+import { MOCKED_HEADER } from './network-mocks.js';
 
 const WATCHED_TYPES = new Set(['document', 'xhr', 'fetch']);
 
@@ -14,6 +15,7 @@ export function reportServerErrors(context: BrowserContext, testInfo: TestInfo):
   context.on('response', (response) => {
     if (
       response.status() >= 500 &&
+      !(MOCKED_HEADER in response.headers()) &&
       WATCHED_TYPES.has(response.request().resourceType()) &&
       new URL(response.url()).origin === appOrigin
     ) {

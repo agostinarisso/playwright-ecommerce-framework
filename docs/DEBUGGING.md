@@ -64,3 +64,9 @@ probe, apparently thanks to Playwright's retries.
 
 **Change.** The page object now hovers the card and clicks the overlay button. This removes a
 fragile interaction. It is **not proven** to be the cause of the original timeout.
+
+## Visual tolerance that hid a change
+
+The first configuration allowed 1% of different pixels. A temporary check that renamed the "Login"
+button to "Log in" **passed**. With `maxDiffPixels: 20` the same change failed (about 160 different
+pixels), and the real baselines passed two repetitions in the container without false positives.

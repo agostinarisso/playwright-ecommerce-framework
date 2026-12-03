@@ -21,6 +21,7 @@ export default tseslint.config(
       'playwright/no-focused-test': 'error',
       // Off: it mistakes page object methods such as `contactPage.fill()` for `page.fill()`.
       'playwright/prefer-locator': 'off',
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['expectNoNewViolations'] }],
       'playwright/missing-playwright-await': 'error',
     },
   },
