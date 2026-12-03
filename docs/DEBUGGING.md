@@ -70,3 +70,15 @@ fragile interaction. It is **not proven** to be the cause of the original timeou
 The first configuration allowed 1% of different pixels. A temporary check that renamed the "Login"
 button to "Log in" **passed**. With `maxDiffPixels: 20` the same change failed (about 160 different
 pixels), and the real baselines passed two repetitions in the container without false positives.
+
+## First CI run
+
+[Run 47195999081](https://github.com/agostinarisso/playwright-ecommerce-framework/actions/runs/47195999081):
+112 executions, no failures, none skipped, one flaky.
+
+The flaky one was TC01 in WebKit: the "Account Deleted!" heading did not appear on the first attempt.
+The execution carried the annotation `aut-server-error: HTTP 520 on /delete_account`, so the cause was
+the application, not the test. The retry passed.
+
+How to review a flaky test: open the HTML report, filter by "Flaky", read the annotations, then open
+the trace of the failed attempt.
