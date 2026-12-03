@@ -1,5 +1,7 @@
 # Playwright E-commerce Automation Framework
 
+[![CI](https://github.com/agostinarisso/playwright-ecommerce-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/agostinarisso/playwright-ecommerce-framework/actions/workflows/ci.yml)
+
 End-to-end test framework in Playwright and TypeScript for
 [automationexercise.com](https://automationexercise.com/).
 
@@ -74,6 +76,18 @@ npm run test:visual:update   # regenerate them; review every image before commit
 ```
 
 The container is the official Playwright image matching the installed version, on `linux/amd64`.
+
+## Continuous integration
+
+[The workflow](.github/workflows/ci.yml) runs on every pull request, on pushes to `main` and on demand:
+
+1. Type check, lint and format check.
+2. Tests in Chromium, Firefox and WebKit, one browser at a time, inside the official Playwright image.
+3. One combined HTML and JUnit report, published as the `execution-report` artifact (30 days).
+
+To read a report, download the artifact from the run page, unzip it and run
+`npx playwright show-report <folder>/html`. Traces of failed executions are included. They contain
+the passwords of disposable synthetic accounts and nothing else sensitive.
 
 ## Documentation
 

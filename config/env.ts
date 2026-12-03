@@ -15,4 +15,5 @@ function readUrl(name: string, fallback: string): string {
 export const env = {
   baseUrl: readUrl('BASE_URL', 'https://automationexercise.com'),
   isCI: Boolean(process.env.CI),
+  blobName: process.env.BLOB_NAME || 'local',
 };

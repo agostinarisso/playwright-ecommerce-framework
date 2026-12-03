@@ -19,11 +19,18 @@ export default defineConfig({
     toHaveScreenshot: { animations: 'disabled', maxDiffPixels: 20 },
   },
   snapshotPathTemplate: '{testDir}/visual/__screenshots__/{projectName}-{platform}/{arg}{ext}',
-  reporter: [
-    ['list'],
-    ['html', { outputFolder: 'reports/html', open: 'never' }],
-    ['junit', { outputFile: 'reports/junit/results.xml' }],
-  ],
+  // In CI each browser writes a blob report; `report:merge` turns them into HTML and JUnit.
+  reporter: env.isCI
+    ? [
+        ['list'],
+        ['github'],
+        ['blob', { outputDir: 'reports/blob', fileName: `report-${env.blobName}.zip` }],
+      ]
+    : [
+        ['list'],
+        ['html', { outputFolder: 'reports/html', open: 'never' }],
+        ['junit', { outputFile: 'reports/junit/results.xml' }],
+      ],
   use: {
     baseURL: env.baseUrl,
     testIdAttribute: 'data-qa',
