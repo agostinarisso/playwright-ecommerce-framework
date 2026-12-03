@@ -25,8 +25,24 @@ npm test
 
 Configuration is read from environment variables; see `.env.example`.
 
+## Design
+
+| Folder      | Content                                                                       |
+| ----------- | ----------------------------------------------------------------------------- |
+| `config/`   | Validated environment configuration                                           |
+| `pages/`    | Page objects and shared components: locators and actions, no assertions       |
+| `fixtures/` | Custom fixtures; test accounts are created through the API and always deleted |
+| `utils/`    | Account API client, user factory, ad blocking, synchronization helper         |
+| `testdata/` | Typed test data                                                               |
+| `tests/`    | Test specifications                                                           |
+
+- **Locators:** role, label or text first, then `data-qa`, scoped CSS only where there is no alternative.
+- **Synchronization:** auto-waiting and web-first assertions; no fixed timeouts.
+- **Isolation:** every test gets a unique synthetic user.
+
 ## Documentation
 
 - [Exploration notes](docs/EXPLORATION.md)
 - [Defects found](docs/DEFECTS.md)
+- [Debugging log](docs/DEBUGGING.md)
 - [AI usage log](docs/AI_USAGE.md)

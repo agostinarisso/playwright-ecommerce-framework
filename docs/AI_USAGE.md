@@ -17,3 +17,6 @@ or generated output had to change.
 2. Every test must be seen failing for the right reason before it is trusted.
 3. No `waitForTimeout`, no `force: true` without a written justification.
 4. Type check, lint and format must pass.
+   | 2026-12-03 | Page objects, fixtures, API client | Claude generated them from the exploration notes and verified them with a temporary end-to-end spec in three browsers (not committed) | Firefox exposed lost clicks; see the next rows |
+   | 2026-12-03 | Firefox failure analysis | Claude read the trace and wrote an isolated reproduction | The first reproduction script lacked the `data-qa` test id setting and produced 12 false errors; fixed and rerun. The suspected cause (the ad blocker) was disproved |
+   | 2026-12-03 | Synchronization fix | Claude first waited for `load` | Rejected after one run in 16 timed out on `load`; replaced by `domcontentloaded` after measuring 0 lost clicks in 30 |

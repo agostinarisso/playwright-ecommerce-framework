@@ -1,0 +1,16 @@
+{
+  "title": "Mrs",
+  "firstName": "Quinn",
+  "lastName": "Tester",
+  "company": "Acme Test Co",
+  "address1": "1 Test Street",
+  "address2": "Suite 2",
+  "country": "Canada",
+  "state": "Ontario",
+  "city": "Toronto",
+  "zipcode": "M5H 2N2",
+  "mobileNumber": "5550100200",
+  "birthDay": "10",
+  "birthMonth": "5",
+  "birthYear": "1990"
+}
